@@ -1,0 +1,7 @@
+#!/bin/sh
+ROOT="$(dirname "$0")/.."
+cd "$ROOT" || exit 1
+if [ ! -x bin/.ara1304-bin ] || [ core.go -nt bin/.ara1304-bin ] || [ main.go -nt bin/.ara1304-bin ]; then
+  go build -o bin/.ara1304-bin . || exit 1
+fi
+exec bin/.ara1304-bin "$@"
